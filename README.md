@@ -4,6 +4,7 @@
 
 **A Multi-Model Ensemble System for Detecting Apple Flower Bud Development Stages**
 
+[![CI](https://github.com/Shodiy-Abdulloh/apple-bud-detection/actions/workflows/ci.yml/badge.svg)](https://github.com/Shodiy-Abdulloh/apple-bud-detection/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/Python-3.10-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.x-ee4c2c.svg)](https://pytorch.org/)
 [![Ultralytics](https://img.shields.io/badge/Ultralytics-8.3.40-0a7?logo=yolo)](https://github.com/ultralytics/ultralytics)

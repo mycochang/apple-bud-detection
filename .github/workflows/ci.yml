@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  lint:
+    name: Syntax & lint check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Install linter
+        run: pip install ruff
+
+      - name: Compile all sources
+        run: python -m compileall -q src app
+
+      - name: Lint (errors only)
+        # Catches real bugs (undefined names, syntax errors) without
+        # failing on research-script style choices.
+        run: ruff check --select E9,F63,F7,F82 src app
