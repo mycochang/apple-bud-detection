@@ -160,6 +160,10 @@ A Streamlit app lets you drop in an aerial image and visualize detections
 streamlit run app/app.py
 ```
 
+![Streamlit detection results](results/figures/streamlit_screenshots/streamlit_detection.png)
+
+*Detection view — original vs. predictions, per-detection table, and per-class counts.*
+
 | Mode | Speed | Accuracy |
 |:---|---:|---:|
 | Quick (best single model) | ~100 ms/img | 0.69 mAP@0.5 |
