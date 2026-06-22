@@ -1,0 +1,39 @@
+# =========================
+# CORE DEEP LEARNING
+# =========================
+ultralytics==8.3.40
+
+# =========================
+# DATA / IMAGE PROCESSING
+# =========================
+opencv-python==4.10.0.84
+pillow==11.0.0
+imagehash==4.3.1
+
+# =========================
+# SCIENTIFIC COMPUTING
+# =========================
+numpy==1.26.4
+pandas==2.2.3
+matplotlib==3.9.2
+seaborn==0.13.2
+scikit-learn==1.5.2
+tqdm==4.66.6
+
+# =========================
+# SAHI / ENSEMBLE
+# =========================
+sahi==0.11.20
+ensemble-boxes==1.0.9
+pycocotools==2.0.8
+
+# =========================
+# STREAMLIT DEMO
+# =========================
+streamlit==1.39.0
+
+# =========================
+# NOTEBOOK
+# =========================
+jupyter==1.1.1
+ipykernel==6.29.5

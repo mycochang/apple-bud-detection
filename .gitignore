@@ -1,0 +1,50 @@
+# ─────────────────────────────────────────────────────────────
+#  Large data, weights & generated artifacts (kept locally only)
+# ─────────────────────────────────────────────────────────────
+data/raw/
+data/split/
+data/holdout/
+models/*.pt
+models/*.pth
+models/*.onnx
+runs/
+
+# Allow a small sample so the repo is self-documenting
+!data/sample/
+!data/README.md
+
+# ─────────────────────────────────────────────────────────────
+#  Bulky / redundant artifacts (kept locally, not on GitHub)
+# ─────────────────────────────────────────────────────────────
+# 23 old thesis versions — only the finals are committed
+docs/thesis/archive/
+# redundant image archives
+*.zip
+
+# ─────────────────────────────────────────────────────────────
+#  Python
+# ─────────────────────────────────────────────────────────────
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# ─────────────────────────────────────────────────────────────
+#  Office / temp / OS
+# ─────────────────────────────────────────────────────────────
+~$*
+*.tmp
+Thumbs.db
+.DS_Store
+
+# ─────────────────────────────────────────────────────────────
+#  IDE / tooling
+# ─────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+.claude/
+path/

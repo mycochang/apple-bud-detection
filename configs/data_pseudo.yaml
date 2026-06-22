@@ -1,0 +1,13 @@
+# Pseudo-labeled training data (val/test unchanged)
+path: C:/AppleBud_MasterThesis/dataset_split_pseudo
+train: images/train
+val: images/val
+test: images/test
+nc: 6
+names:
+  0: Dormant
+  1: Silver Tip
+  2: Green Tip
+  3: Pink Cluster
+  4: Bloom
+  5: Petal Fall

@@ -1,0 +1,39 @@
+==============================================================================
+PERCEPTUAL HASH DEDUPLICATION
+==============================================================================
+Source: C:\AppleBud_MasterThesis\dataset_raw
+Output: C:\AppleBud_MasterThesis\dataset_clean
+Hamming distance threshold: 5
+
+
+[041920]  scanning 450 frames...
+  kept 450  removed 0  (0.0% duplicates)
+
+[042320]  scanning 450 frames...
+  kept 447  removed 3  (0.7% duplicates)
+
+[042820]  scanning 450 frames...
+  kept 450  removed 0  (0.0% duplicates)
+
+[050220]  scanning 450 frames...
+  kept 450  removed 0  (0.0% duplicates)
+
+[050720]  scanning 450 frames...
+  kept 448  removed 2  (0.4% duplicates)
+
+[051320]  scanning 450 frames...
+  kept 449  removed 1  (0.2% duplicates)
+
+[051620]  scanning 450 frames...
+  kept 450  removed 0  (0.0% duplicates)
+
+[052120]  scanning 450 frames...
+  kept 450  removed 0  (0.0% duplicates)
+
+==============================================================================
+SUMMARY
+==============================================================================
+Total scanned : 3600
+Kept          : 3594
+Removed       : 6  (0.2%)
+Output        : C:\AppleBud_MasterThesis\dataset_clean

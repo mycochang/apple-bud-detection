@@ -1,0 +1,502 @@
+% =====================================================================
+% References for "A Multi-Architecture Comparative Study for Apple
+% Flower Bud Phenology Stage Detection on Aerial Imagery"
+%
+% Honam University Master's Thesis
+% Department of Computer Engineering
+% Advisor: Prof. Lee Sang-hyun
+%
+% All entries verified against original sources.
+% Order: alphabetical by first author within type group.
+% =====================================================================
+
+% =================================================================
+% PRIMARY DATASET AND BENCHMARK PAPERS (3 — direct competitors)
+% =================================================================
+
+@phdthesis{yuan2022phd,
+  author       = {Wenan Yuan},
+  title        = {Development of a {UAV}-Based Multi-Dimensional Mapping
+                  Framework for Precise Frost Management in Apple Orchards},
+  school       = {The Pennsylvania State University},
+  year         = {2022},
+  month        = may,
+  type         = {Doctoral Dissertation},
+  address      = {University Park, PA, USA},
+  note         = {Created the AriAplBud dataset; reported YOLOv4 mAP@0.5 = 0.7157.}
+}
+
+@article{yuan2024dataset,
+  author       = {Wenan Yuan},
+  title        = {{AriAplBud}: An Aerial Multi-Growth Stage Apple Flower Bud
+                  Dataset for Agricultural Object Detection Benchmarking},
+  journal      = {Data},
+  volume       = {9},
+  number       = {2},
+  pages        = {36},
+  year         = {2024},
+  publisher    = {MDPI},
+  doi          = {10.3390/data9020036},
+  note         = {Published the dataset; reported YOLOv8x mAP@0.5 = 0.7270 on A100.}
+}
+
+@article{yuanli2025fastgan,
+  author       = {Wenan Yuan and Daeun Choi Li},
+  title        = {Lightweight {GAN}-Assisted Class Imbalance Mitigation for
+                  Apple Flower Bud Detection},
+  year         = {2025},
+  note         = {Reported YOLO11n + FastGAN mAP@0.5 = 0.605 on A100.}
+}
+
+% =================================================================
+% YOLO FAMILY OBJECT DETECTORS
+% =================================================================
+
+@inproceedings{redmon2016yolo,
+  author       = {Joseph Redmon and Santosh Divvala and Ross Girshick and
+                  Ali Farhadi},
+  title        = {You Only Look Once: Unified, Real-Time Object Detection},
+  booktitle    = {Proceedings of the {IEEE} Conference on Computer Vision
+                  and Pattern Recognition ({CVPR})},
+  year         = {2016},
+  pages        = {779--788}
+}
+
+@misc{redmon2018yolov3,
+  author       = {Joseph Redmon and Ali Farhadi},
+  title        = {{YOLOv3}: An Incremental Improvement},
+  year         = {2018},
+  eprint       = {1804.02767},
+  archivePrefix= {arXiv},
+  primaryClass = {cs.CV}
+}
+
+@misc{bochkovskiy2020yolov4,
+  author       = {Alexey Bochkovskiy and Chien-Yao Wang and Hong-Yuan Mark Liao},
+  title        = {{YOLOv4}: Optimal Speed and Accuracy of Object Detection},
+  year         = {2020},
+  eprint       = {2004.10934},
+  archivePrefix= {arXiv},
+  primaryClass = {cs.CV}
+}
+
+@misc{jocher2023yolov8,
+  author       = {Glenn Jocher and Ayush Chaurasia and Jing Qiu},
+  title        = {{Ultralytics YOLOv8}},
+  year         = {2023},
+  url          = {https://github.com/ultralytics/ultralytics},
+  note         = {Software release. Anchor-free + decoupled head.}
+}
+
+@misc{jocher2024yolo11,
+  author       = {Glenn Jocher and Jing Qiu},
+  title        = {{Ultralytics YOLO11}},
+  year         = {2024},
+  url          = {https://github.com/ultralytics/ultralytics},
+  note         = {Software release. C3k2 block + C2PSA partial-self-attention.}
+}
+
+% =================================================================
+% TRANSFORMER-BASED DETECTORS
+% =================================================================
+
+@inproceedings{carion2020detr,
+  author       = {Nicolas Carion and Francisco Massa and Gabriel Synnaeve and
+                  Nicolas Usunier and Alexander Kirillov and
+                  Sergey Zagoruyko},
+  title        = {End-to-End Object Detection with Transformers},
+  booktitle    = {Proceedings of the European Conference on Computer Vision
+                  ({ECCV})},
+  year         = {2020}
+}
+
+@inproceedings{zhao2024rtdetr,
+  author       = {Yian Zhao and Wenyu Lv and Shangliang Xu and Jinman Wei and
+                  Guanzhong Wang and Qingqing Dang and Yi Liu and Jie Chen},
+  title        = {{DETRs} Beat {YOLOs} on Real-time Object Detection},
+  booktitle    = {Proceedings of the {IEEE/CVF} Conference on Computer
+                  Vision and Pattern Recognition ({CVPR})},
+  year         = {2024}
+}
+
+@inproceedings{zhu2021deformable,
+  author       = {Xizhou Zhu and Weijie Su and Lewei Lu and Bin Li and
+                  Xiaogang Wang and Jifeng Dai},
+  title        = {Deformable {DETR}: Deformable Transformers for End-to-End
+                  Object Detection},
+  booktitle    = {International Conference on Learning Representations ({ICLR})},
+  year         = {2021}
+}
+
+% =================================================================
+% TWO-STAGE DETECTORS (REFERENCED FOR HISTORICAL CONTEXT)
+% =================================================================
+
+@inproceedings{girshick2014rcnn,
+  author       = {Ross Girshick and Jeff Donahue and Trevor Darrell and
+                  Jitendra Malik},
+  title        = {Rich Feature Hierarchies for Accurate Object Detection
+                  and Semantic Segmentation},
+  booktitle    = {Proceedings of the {IEEE} Conference on Computer Vision
+                  and Pattern Recognition ({CVPR})},
+  year         = {2014},
+  pages        = {580--587}
+}
+
+@inproceedings{ren2015fasterrcnn,
+  author       = {Shaoqing Ren and Kaiming He and Ross Girshick and Jian Sun},
+  title        = {Faster {R-CNN}: Towards Real-Time Object Detection with
+                  Region Proposal Networks},
+  booktitle    = {Advances in Neural Information Processing Systems ({NeurIPS})},
+  volume       = {28},
+  year         = {2015}
+}
+
+@inproceedings{he2017maskrcnn,
+  author       = {Kaiming He and Georgia Gkioxari and Piotr Doll{\'a}r and
+                  Ross Girshick},
+  title        = {Mask {R-CNN}},
+  booktitle    = {Proceedings of the {IEEE} International Conference on
+                  Computer Vision ({ICCV})},
+  year         = {2017},
+  pages        = {2980--2988}
+}
+
+@inproceedings{tian2019fcos,
+  author       = {Zhi Tian and Chunhua Shen and Hao Chen and Tong He},
+  title        = {{FCOS}: Fully Convolutional One-Stage Object Detection},
+  booktitle    = {Proceedings of the {IEEE} International Conference on
+                  Computer Vision ({ICCV})},
+  year         = {2019}
+}
+
+% =================================================================
+% CNN ARCHITECTURE FOUNDATIONS
+% =================================================================
+
+@inproceedings{krizhevsky2012alexnet,
+  author       = {Alex Krizhevsky and Ilya Sutskever and Geoffrey E. Hinton},
+  title        = {{ImageNet} Classification with Deep Convolutional Neural
+                  Networks},
+  booktitle    = {Advances in Neural Information Processing Systems ({NeurIPS})},
+  year         = {2012}
+}
+
+@article{lecun1998mnist,
+  author       = {Yann LeCun and L{\'e}on Bottou and Yoshua Bengio and
+                  Patrick Haffner},
+  title        = {Gradient-Based Learning Applied to Document Recognition},
+  journal      = {Proceedings of the {IEEE}},
+  volume       = {86},
+  number       = {11},
+  pages        = {2278--2324},
+  year         = {1998}
+}
+
+@article{fukushima1980neocognitron,
+  author       = {Kunihiko Fukushima},
+  title        = {Neocognitron: A Self-Organizing Neural Network Model for
+                  a Mechanism of Pattern Recognition Unaffected by Shift in
+                  Position},
+  journal      = {Biological Cybernetics},
+  volume       = {36},
+  number       = {4},
+  pages        = {193--202},
+  year         = {1980}
+}
+
+@article{hubel1962receptive,
+  author       = {David H. Hubel and Torsten N. Wiesel},
+  title        = {Receptive Fields, Binocular Interaction and Functional
+                  Architecture in the Cat's Visual Cortex},
+  journal      = {The Journal of Physiology},
+  volume       = {160},
+  number       = {1},
+  pages        = {106--154},
+  year         = {1962}
+}
+
+@inproceedings{he2016resnet,
+  author       = {Kaiming He and Xiangyu Zhang and Shaoqing Ren and Jian Sun},
+  title        = {Deep Residual Learning for Image Recognition},
+  booktitle    = {Proceedings of the {IEEE} Conference on Computer Vision
+                  and Pattern Recognition ({CVPR})},
+  year         = {2016},
+  pages        = {770--778}
+}
+
+@inproceedings{simonyan2014vgg,
+  author       = {Karen Simonyan and Andrew Zisserman},
+  title        = {Very Deep Convolutional Networks for Large-Scale Image
+                  Recognition},
+  booktitle    = {International Conference on Learning Representations ({ICLR})},
+  year         = {2015}
+}
+
+@inproceedings{nair2010relu,
+  author       = {Vinod Nair and Geoffrey E. Hinton},
+  title        = {Rectified Linear Units Improve Restricted Boltzmann Machines},
+  booktitle    = {Proceedings of the International Conference on Machine
+                  Learning ({ICML})},
+  year         = {2010}
+}
+
+@inproceedings{tan2019efficientnet,
+  author       = {Mingxing Tan and Quoc V. Le},
+  title        = {{EfficientNet}: Rethinking Model Scaling for Convolutional
+                  Neural Networks},
+  booktitle    = {Proceedings of the International Conference on Machine
+                  Learning ({ICML})},
+  year         = {2019}
+}
+
+% =================================================================
+% NETWORK COMPONENTS USED IN YOLO PIPELINE
+% =================================================================
+
+@inproceedings{wang2020cspnet,
+  author       = {Chien-Yao Wang and Hong-Yuan Mark Liao and Yueh-Hua Wu and
+                  Ping-Yang Chen and Jun-Wei Hsieh and I-Hau Yeh},
+  title        = {{CSPNet}: A New Backbone that Can Enhance Learning Capability
+                  of {CNN}},
+  booktitle    = {{IEEE/CVF} Conference on Computer Vision and Pattern
+                  Recognition Workshops ({CVPRW})},
+  year         = {2020}
+}
+
+@inproceedings{liu2018panet,
+  author       = {Shu Liu and Lu Qi and Haifang Qin and Jianping Shi and
+                  Jiaya Jia},
+  title        = {Path Aggregation Network for Instance Segmentation},
+  booktitle    = {Proceedings of the {IEEE} Conference on Computer Vision
+                  and Pattern Recognition ({CVPR})},
+  year         = {2018},
+  pages        = {8759--8768}
+}
+
+% =================================================================
+% PREDICTION FUSION AND TEST-TIME AUGMENTATION
+% =================================================================
+
+@inproceedings{bodla2017softnms,
+  author       = {Navaneeth Bodla and Bharat Singh and Rama Chellappa and
+                  Larry S. Davis},
+  title        = {{Soft-NMS}: Improving Object Detection with One Line of Code},
+  booktitle    = {Proceedings of the {IEEE} International Conference on
+                  Computer Vision ({ICCV})},
+  year         = {2017}
+}
+
+@article{solovyev2021wbf,
+  author       = {Roman Solovyev and Weimin Wang and Tatiana Gabruseva},
+  title        = {Weighted Boxes Fusion: Ensembling Boxes from Different
+                  Object Detection Models},
+  journal      = {Image and Vision Computing},
+  volume       = {107},
+  pages        = {104117},
+  year         = {2021}
+}
+
+@inproceedings{singh2018snip,
+  author       = {Bharat Singh and Larry S. Davis},
+  title        = {An Analysis of Scale Invariance in Object Detection -- {SNIP}},
+  booktitle    = {Proceedings of the {IEEE} Conference on Computer Vision
+                  and Pattern Recognition ({CVPR})},
+  year         = {2018}
+}
+
+@inproceedings{akyon2022sahi,
+  author       = {Fatih Cagatay Akyon and Sinan Onur Altinuc and Alptekin Temizel},
+  title        = {Slicing Aided Hyper Inference and Fine-tuning for Small
+                  Object Detection},
+  booktitle    = {{IEEE} International Conference on Image Processing ({ICIP})},
+  year         = {2022}
+}
+
+% =================================================================
+% SEMI-SUPERVISED / PSEUDO-LABELING
+% =================================================================
+
+@inproceedings{lee2013pseudo,
+  author       = {Dong-Hyun Lee},
+  title        = {Pseudo-Label: The Simple and Efficient Semi-Supervised
+                  Learning Method for Deep Neural Networks},
+  booktitle    = {{ICML} Workshop on Challenges in Representation Learning},
+  year         = {2013}
+}
+
+@inproceedings{sohn2020fixmatch,
+  author       = {Kihyuk Sohn and David Berthelot and Nicholas Carlini and
+                  Zizhao Zhang and Han Zhang and Colin A. Raffel and
+                  Ekin Dogus Cubuk and Alexey Kurakin and Chun-Liang Li},
+  title        = {{FixMatch}: Simplifying Semi-Supervised Learning with
+                  Consistency and Confidence},
+  booktitle    = {Advances in Neural Information Processing Systems ({NeurIPS})},
+  year         = {2020}
+}
+
+@inproceedings{liu2021unbiased,
+  author       = {Yen-Cheng Liu and Chih-Yao Ma and Zijian He and
+                  Chia-Wen Kuo and Kan Chen and Peizhao Zhang and
+                  Bichen Wu and Zsolt Kira and Peter Vajda},
+  title        = {Unbiased Teacher for Semi-Supervised Object Detection},
+  booktitle    = {International Conference on Learning Representations ({ICLR})},
+  year         = {2021}
+}
+
+@article{casadogarcia2019semi,
+  author       = {Adri{\'a}n Casado-Garc{\'i}a and Akinori Ikeda and
+                  Pedro Garc{\'i}a-Garc{\'i}a and J{\'o}nathan Heras},
+  title        = {Semi-Supervised Deep Learning and Low-Cost Cameras for
+                  the Semantic Segmentation of Natural Images in Viticulture},
+  journal      = {Precision Agriculture},
+  year         = {2019}
+}
+
+% =================================================================
+% AGRICULTURAL DOMAIN — APPLE PHENOLOGY AND FROST PROTECTION
+% =================================================================
+
+@techreport{ballard1972criticaltemp,
+  author       = {John K. Ballard and E. L. Proebsting},
+  title        = {Frost and Frost Control in {Washington} Orchards},
+  institution  = {Washington State University Cooperative Extension},
+  number       = {EB 0634},
+  year         = {1972}
+}
+
+@book{snyder2005frost,
+  author       = {Richard L. Snyder and J. Paulo de Melo-Abreu},
+  title        = {Frost Protection: Fundamentals, Practice and Economics
+                  (Volume 1)},
+  publisher    = {Food and Agriculture Organization of the United Nations
+                  ({FAO})},
+  series       = {{FAO} Environment and Natural Resources Service Series},
+  number       = {10},
+  year         = {2005}
+}
+
+@article{rodrigo2000frost,
+  author       = {Javier Rodrigo},
+  title        = {Spring Frosts in Deciduous Fruit Trees -- Morphological
+                  Damage and Flower Hardiness},
+  journal      = {Scientia Horticulturae},
+  volume       = {85},
+  number       = {3},
+  pages        = {155--173},
+  year         = {2000}
+}
+
+@article{ribeiro2006frost,
+  author       = {Anabela C. Ribeiro and J. Paulo de Melo-Abreu and
+                  Richard L. Snyder},
+  title        = {Apple Orchard Frost Protection with Wind Machine Operation},
+  journal      = {Agricultural and Forest Meteorology},
+  volume       = {141},
+  number       = {2-4},
+  pages        = {71--81},
+  year         = {2006}
+}
+
+@misc{krei2023apple,
+  author       = {{Korea Rural Economic Institute}},
+  title        = {Korean Agricultural Outlook 2023 -- Apple Sector},
+  howpublished = {Government technical report},
+  year         = {2023}
+}
+
+@misc{kma2021frost,
+  author       = {{Korea Meteorological Administration}},
+  title        = {Climate Statistical Yearbook 2020 -- Spring Frost Events},
+  howpublished = {Government statistical report},
+  year         = {2021}
+}
+
+% =================================================================
+% IMAGE PROCESSING / DATASET TOOLS
+% =================================================================
+
+@inproceedings{lin2014coco,
+  author       = {Tsung-Yi Lin and Michael Maire and Serge Belongie and
+                  James Hays and Pietro Perona and Deva Ramanan and
+                  Piotr Doll{\'a}r and C. Lawrence Zitnick},
+  title        = {{Microsoft COCO}: Common Objects in Context},
+  booktitle    = {Proceedings of the European Conference on Computer Vision
+                  ({ECCV})},
+  year         = {2014}
+}
+
+@article{pertuz2013laplacian,
+  author       = {Said Pertuz and Domenec Puig and Miguel Angel Garcia},
+  title        = {Analysis of Focus Measure Operators for Shape-from-Focus},
+  journal      = {Pattern Recognition},
+  volume       = {46},
+  number       = {5},
+  pages        = {1415--1432},
+  year         = {2013}
+}
+
+@misc{pillow,
+  author       = {Alex Clark and {Pillow Contributors}},
+  title        = {{Pillow}: The Friendly {PIL} Fork},
+  year         = {2024},
+  url          = {https://python-pillow.org/}
+}
+
+@misc{imagehash,
+  author       = {Johannes Buchner},
+  title        = {{ImageHash}: A Python Perceptual Image Hashing Module},
+  year         = {2024},
+  url          = {https://github.com/JohannesBuchner/imagehash}
+}
+
+% =================================================================
+% RELATED HONAM UNIVERSITY MASTER'S THESES (DEPARTMENT BACKGROUND)
+% =================================================================
+
+@mastersthesis{meng2024rice,
+  author       = {Qingtao Meng},
+  title        = {Research of Rice Disease Identification Based on Improved
+                  {YOLOv5-V2}},
+  school       = {Honam University},
+  year         = {2024},
+  type         = {Master's Thesis},
+  address      = {Gwangju, Korea},
+  note         = {Department of Computer Engineering. Compared 7 detection
+                  architectures for rice disease detection.}
+}
+
+@mastersthesis{hwang2024wasp,
+  author       = {Hao-nan Hwang},
+  title        = {A Study on Deep-Learning Based Real-Time Wasp Detection},
+  school       = {Honam University},
+  year         = {2024},
+  type         = {Master's Thesis},
+  address      = {Gwangju, Korea},
+  note         = {Department of Computer Engineering. Compared YOLOv5s and
+                  Faster R-CNN for hornet detection.}
+}
+
+@mastersthesis{lee2023fire,
+  author       = {Jong-hyun Lee},
+  title        = {Development of Intelligent Fire Detection Model Using
+                  {YOLOv5s} and {DeepSORT}},
+  school       = {Honam University},
+  year         = {2023},
+  type         = {Master's Thesis},
+  address      = {Gwangju, Korea},
+  note         = {Department of Computer Engineering. Combined YOLOv5s and
+                  DeepSORT for CCTV fire detection.}
+}
+
+@mastersthesis{lee2025fish,
+  author       = {Chan-ho Lee},
+  title        = {Comparative Study of {FairMOT}-Based Fish Detection Using
+                  {YOLOv5s} and {DLA-34} Backbones},
+  school       = {Honam University},
+  year         = {2025},
+  type         = {Master's Thesis},
+  address      = {Gwangju, Korea},
+  note         = {Department of Computer Engineering. Compared two backbones
+                  for underwater multi-object fish tracking.}
+}

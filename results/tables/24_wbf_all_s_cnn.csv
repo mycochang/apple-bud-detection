@@ -1,0 +1,13 @@
+Metric,Value
+mAP50,0.6982
+AP50_Dormant,0.4514
+AP50_Silver Tip,0.5957
+AP50_Green Tip,0.8458
+AP50_Pink Cluster,0.7718
+AP50_Bloom,0.8456
+AP50_Petal Fall,0.6786
+wbf_iou_thr,0.6
+wbf_skip_box_thr,0.05
+val_best_map50,0.7420
+members,YOLOv8s+YOLO11s+YOLO11s-P2-768
+ensemble_name,all_s_cnn_wbf

@@ -1,0 +1,28 @@
+==============================================================================
+IMAGE QUALITY FILTER (Blur + Exposure)
+==============================================================================
+Source: C:\AppleBud_MasterThesis\dataset_clean
+Output: C:\AppleBud_MasterThesis\dataset_quality
+Blur threshold (Laplacian var): < 20.0
+Dark threshold (mean int)     : < 25
+Bright threshold (mean int)   : > 230
+
+[041920]  kept 278  blur 172  dark 0  bright 0  (total 450)
+[042320]  kept 416  blur 31  dark 0  bright 0  (total 447)
+[042820]  kept 443  blur 7  dark 0  bright 0  (total 450)
+[050220]  kept 442  blur 8  dark 0  bright 0  (total 450)
+[050720]  kept 448  blur 0  dark 0  bright 0  (total 448)
+[051320]  kept 449  blur 0  dark 0  bright 0  (total 449)
+[051620]  kept 450  blur 0  dark 0  bright 0  (total 450)
+[052120]  kept 450  blur 0  dark 0  bright 0  (total 450)
+
+==============================================================================
+SUMMARY
+==============================================================================
+Total scanned : 3594
+Kept          : 3376
+Removed       : 218  (6.1%)
+  blur        : 218
+  dark        : 0
+  bright      : 0
+Output        : C:\AppleBud_MasterThesis\dataset_quality

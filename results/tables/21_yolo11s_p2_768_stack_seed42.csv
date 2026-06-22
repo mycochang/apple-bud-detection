@@ -1,0 +1,13 @@
+Metric,Value
+mAP50,0.7019
+mAP50-95,0.3911
+Precision,0.6636
+Recall,0.6682
+model,YOLO11s-P2-768-stack
+seed,42
+AP50_Dormant,0.4035
+AP50_Silver Tip,0.5640
+AP50_Green Tip,0.8764
+AP50_Pink Cluster,0.7907
+AP50_Bloom,0.8831
+AP50_Petal Fall,0.6937

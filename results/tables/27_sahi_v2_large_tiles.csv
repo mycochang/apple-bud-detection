@@ -1,0 +1,13 @@
+Metric,Value
+mAP50,0.6785
+AP50_Dormant,0.4580
+AP50_Silver Tip,0.5333
+AP50_Green Tip,0.8275
+AP50_Pink Cluster,0.7542
+AP50_Bloom,0.8381
+AP50_Petal Fall,0.6600
+slice_height,1280
+slice_width,1280
+overlap,0.25
+postprocess_match_threshold,0.4
+base_model,YOLO11s-P2-768-stack seed=1

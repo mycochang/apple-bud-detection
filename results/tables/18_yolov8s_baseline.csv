@@ -1,0 +1,12 @@
+Metric,Value
+mAP50,0.6668
+mAP50-95,0.3586
+Precision,0.6287
+Recall,0.6579
+model,YOLOv8s
+AP50_Dormant,0.4201
+AP50_Silver Tip,0.5233
+AP50_Green Tip,0.8539
+AP50_Pink Cluster,0.7416
+AP50_Bloom,0.8594
+AP50_Petal Fall,0.6024

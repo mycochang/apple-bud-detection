@@ -1,0 +1,12 @@
+Metric,Value
+mAP50,0.7229
+AP50_Dormant,0.5180
+AP50_Silver Tip,0.6208
+AP50_Green Tip,0.8500
+AP50_Pink Cluster,0.7864
+AP50_Bloom,0.8536
+AP50_Petal Fall,0.7089
+wbf_iou_thr,0.65
+wbf_skip_box_thr,0.05
+val_best_map50,0.7717
+streams,YOLO11s@576+YOLO11s@640+YOLO11s@704+YOLO11s-P2-768@640+YOLO11s-P2-768@768+YOLO11s-P2-768@896+RT-DETR-l@576+RT-DETR-l@640+RT-DETR-l@704
