@@ -48,3 +48,6 @@ Thumbs.db
 .idea/
 .claude/
 path/
+
+# Nested profile-README repo accidentally cloned inside the project
+Shodiy-Abdulloh/

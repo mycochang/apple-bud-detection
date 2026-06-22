@@ -196,7 +196,9 @@ references.
 **Shodiyorbek Abdullaev** (Shodiy)
 Master's candidate, Computer Engineering — Honam University
 
-📧 shodiyorbek.abdullayev@gmail.com
+[![GitHub](https://img.shields.io/badge/GitHub-Shodiy--Abdulloh-181717?logo=github)](https://github.com/Shodiy-Abdulloh)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Shodiyorbek%20Abdullaev-0a66c2?logo=linkedin)](https://www.linkedin.com/in/shodiyorbek-abdullayev-6b0975243)
+[![Email](https://img.shields.io/badge/Email-shodiyorbek.abdullayev%40gmail.com-d14836?logo=gmail)](mailto:shodiyorbek.abdullayev@gmail.com)
 
 ---
 
