@@ -29,7 +29,7 @@ from sahi.predict import get_sliced_prediction
 
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_MODEL = Path("/var/tmp/yolo-sandbox/clean_blossom_model.pt")
+DEFAULT_MODEL = Path("/var/tmp/yolo-sandbox/blossom_leaf_model.pt")
 DEFAULT_VIDEO = Path("/home/mchang/repos/hyperframes/assets/hero_footage/apfelbluten-row.mp4")
 DEFAULT_ANCHOR = Path("/var/tmp/yolo-out/anchor_35s_4k.png")
 
@@ -99,6 +99,9 @@ def predict_sliced_frame(
                 "height": h,
             }
             filtered.append(det)
+
+            # Color code: Emerald for leaves, Gold for blossoms
+            box_color = (50, 205, 50) if "leaf" in category_name else (0, 185, 255)
 
             # Draw 3px bounding box
             cv2.rectangle(annotated, (x1, y1), (x2, y2), box_color, 3)
