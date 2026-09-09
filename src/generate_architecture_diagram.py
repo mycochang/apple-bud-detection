@@ -18,8 +18,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
-
-ROOT = Path(r"C:\AppleBud_MasterThesis")
+ROOT = Path(__file__).resolve().parent.parent
 FIG  = ROOT / "figures" / "architecture"
 FIG.mkdir(parents=True, exist_ok=True)
 

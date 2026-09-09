@@ -39,7 +39,7 @@ from docx.shared import Mm, Inches, Pt, RGBColor
 # Paths & format constants (Honam standard)
 # ==========================================================
 ROOT       = Path(__file__).resolve().parent.parent
-THESIS_DIR = ROOT / "thesis"
+THESIS_DIR = (ROOT / "docs" / "thesis") if (ROOT / "docs" / "thesis").exists() else (ROOT / "thesis")
 ARCH_DIR   = ROOT / "figures" / "architecture"
 CH4_FIG    = ROOT / "figures" / "chapter4"
 OUT        = THESIS_DIR / "thesis_KR_FINAL_v16.docx"

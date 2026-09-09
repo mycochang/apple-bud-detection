@@ -48,6 +48,7 @@ from pathlib import Path
 from typing import List, Optional
 
 from docx import Document
+from docx.text.paragraph import Paragraph
 from docx.enum.section import WD_SECTION_START
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_LINE_SPACING
 from docx.oxml.ns import qn, nsmap
@@ -59,7 +60,7 @@ from docx.shared import Cm, Mm, Pt, RGBColor
 # Configuration (Honam University thesis spec)
 # ==================================================================
 ROOT = Path(__file__).resolve().parent.parent
-THESIS_DIR = ROOT / "thesis"
+THESIS_DIR = (ROOT / "docs" / "thesis") if (ROOT / "docs" / "thesis").exists() else (ROOT / "thesis")
 OUTPUT_PATH = THESIS_DIR / "thesis_FINAL.docx"
 
 # Page setup

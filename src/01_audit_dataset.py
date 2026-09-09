@@ -40,7 +40,7 @@ import matplotlib.pyplot as plt
 # ------------------------------------------------------------------
 # Configuration
 # ------------------------------------------------------------------
-ROOT = Path(r"C:/AppleBud_MasterThesis")
+ROOT = Path(__file__).resolve().parent.parent
 RAW_DIR = ROOT / "dataset_raw"
 DATES = ["041920", "042320", "042820", "050220", "050720",
          "051320", "051620", "052120", "092520"]
@@ -56,7 +56,7 @@ NAMES = {
 }
 
 EDA_DIR = ROOT / "eda"
-FIG_DIR = ROOT / "figures"
+FIG_DIR = (ROOT / "results" / "figures") if (ROOT / "results" / "figures").exists() else (ROOT / "figures")
 TBL_DIR = ROOT / "tables"
 EDA_DIR.mkdir(parents=True, exist_ok=True)
 FIG_DIR.mkdir(parents=True, exist_ok=True)

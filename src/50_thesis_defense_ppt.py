@@ -1913,10 +1913,10 @@ for i, (name, func) in enumerate(builders, 1):
 # ====================================================================
 # SAVE
 # ====================================================================
-output_path = r"C:\Users\User\OneDrive\Desktop\석사학위논문_발표_셔디.pptx"
+import os
+output_path = os.path.join(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")), "docs", "thesis", "석사학위논문_발표_셔디.pptx")
 prs.save(output_path)
 
-import os
 size_mb = os.path.getsize(output_path) / 1024 / 1024
 print("=" * 60)
 print(f"[OK]  Saved: {output_path}")

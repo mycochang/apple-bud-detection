@@ -15,8 +15,7 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
 from matplotlib.lines import Line2D
-
-ROOT = Path(r"C:\AppleBud_MasterThesis")
+ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "figures" / "chapter2"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 OUT_PATH = OUT_DIR / "F2-6_tta_vs_sahi.png"

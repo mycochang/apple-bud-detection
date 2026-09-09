@@ -54,8 +54,8 @@ from docx.shared import Cm, Mm, Pt, Inches, RGBColor
 # Configuration
 # ==================================================================
 ROOT = Path(__file__).resolve().parent.parent
-THESIS_DIR = ROOT / "thesis"
-FIGURES_DIR = ROOT / "figures"
+THESIS_DIR = (ROOT / "docs" / "thesis") if (ROOT / "docs" / "thesis").exists() else (ROOT / "thesis")
+FIGURES_DIR = (ROOT / "results" / "figures") if (ROOT / "results" / "figures").exists() else (ROOT / "figures")
 OUTPUT_DOCX = THESIS_DIR / "thesis_FINAL.docx"
 
 # Page setup

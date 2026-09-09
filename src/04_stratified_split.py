@@ -43,7 +43,7 @@ import matplotlib.pyplot as plt
 # ------------------------------------------------------------------
 # Configuration
 # ------------------------------------------------------------------
-ROOT = Path(r"C:/AppleBud_MasterThesis")
+ROOT = Path(__file__).resolve().parent.parent
 SRC_ROOT = ROOT / "dataset_quality"
 DST_ROOT = ROOT / "dataset_split"
 DATES = ["041920", "042320", "042820", "050220", "050720",

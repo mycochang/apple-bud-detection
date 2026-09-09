@@ -48,8 +48,7 @@ except ImportError:
 from collections import defaultdict
 import numpy as np
 import cv2
-
-ROOT = Path(r"C:\AppleBud_MasterThesis")
+ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "dataset_split"
 RES  = ROOT / "tables"
 

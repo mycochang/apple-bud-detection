@@ -2159,7 +2159,7 @@ for i, (name, fn) in enumerate(builders, 1):
     fn()
 
 import os
-out = r"C:\Users\User\OneDrive\Desktop\석사학위논문_발표_셔디_v2.pptx"
+out = os.path.join(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")), "docs", "thesis", "석사학위논문_발표_셔디_v2.pptx")
 prs.save(out)
 size_kb = os.path.getsize(out) / 1024
 print("=" * 60)

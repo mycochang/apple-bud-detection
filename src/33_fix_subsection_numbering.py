@@ -9,8 +9,7 @@ For each chapter file:
 """
 import re
 from pathlib import Path
-
-ROOT = Path(r"C:\AppleBud_MasterThesis\thesis")
+ROOT = (Path(__file__).resolve().parent.parent / "docs" / "thesis") if (Path(__file__).resolve().parent.parent / "docs" / "thesis").exists() else (Path(__file__).resolve().parent.parent / "thesis")
 FILES = [
     "chapter2_related_research_kr.md",
     "chapter3_methodology_kr.md",

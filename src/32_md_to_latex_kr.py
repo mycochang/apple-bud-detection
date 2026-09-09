@@ -23,7 +23,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-THESIS_DIR = ROOT / "thesis"
+THESIS_DIR = (ROOT / "docs" / "thesis") if (ROOT / "docs" / "thesis").exists() else (ROOT / "thesis")
 LATEX_DIR = ROOT / "Thesis_LaTeX_KR"
 CHAPTERS_DIR = LATEX_DIR / "chapters"
 BACK_DIR = LATEX_DIR / "backmatter"

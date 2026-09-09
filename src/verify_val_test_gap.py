@@ -16,8 +16,7 @@ OUTPUT
 import csv
 from pathlib import Path
 from ultralytics import YOLO
-
-ROOT  = Path(r"C:\AppleBud_MasterThesis")
+ROOT = Path(__file__).resolve().parent.parent
 DATA  = ROOT / "configs" / "data.yaml"
 RUNS  = ROOT / "runs" / "train"
 TBL   = ROOT / "tables"
