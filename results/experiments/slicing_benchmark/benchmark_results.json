@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Whole-Frame Baseline (imgsz=1280)",
+    "detections": 9,
+    "elapsed_sec": 1.486,
+    "crop": "trial_0_crop.jpg"
+  },
+  {
+    "name": "Coarse SAHI (1024x1024)",
+    "detections": 63,
+    "elapsed_sec": 0.945,
+    "crop": "trial_1_crop.jpg"
+  },
+  {
+    "name": "Medium SAHI (640x640)",
+    "detections": 111,
+    "elapsed_sec": 1.361,
+    "crop": "trial_2_crop.jpg"
+  },
+  {
+    "name": "Fine SAHI (512x512)",
+    "detections": 134,
+    "elapsed_sec": 2.439,
+    "crop": "trial_3_crop.jpg"
+  },
+  {
+    "name": "Ultra-Fine SAHI (384x384)",
+    "detections": 179,
+    "elapsed_sec": 3.602,
+    "crop": "trial_4_crop.jpg"
+  },
+  {
+    "name": "Fine SAHI 512 + Size Filter (20-280px)",
+    "detections": 94,
+    "elapsed_sec": 2.449,
+    "crop": "trial_5_crop.jpg"
+  }
+]
