@@ -28,7 +28,7 @@ from sahi.predict import get_sliced_prediction
 
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_MODEL = Path("/var/tmp/yolo-sandbox/clean_blossom_model.pt")
+DEFAULT_MODEL = Path("/var/tmp/yolo-sandbox/blossom_leaf_model.pt")
 DEFAULT_VIDEO = Path("/home/mchang/repos/hyperframes/assets/hero_footage/apfelbluten-row.mp4")
 DEFAULT_OUT_DIR = Path("/var/tmp/yolo-out")
 
@@ -223,8 +223,8 @@ def run_tracking_pipeline(
     ]
     proc_4k = subprocess.Popen(cmd_ffmpeg, stdin=subprocess.PIPE)
 
-    tracker = StabilizedBlossomTracker(iou_thresh=0.25, max_age=3, alpha=0.65)
-    box_color = (0, 185, 255)  # Electric Gold (BGR)
+    blossom_tracker = StabilizedBlossomTracker(iou_thresh=0.25, max_age=3, alpha=0.65)
+    leaf_tracker = StabilizedBlossomTracker(iou_thresh=0.25, max_age=3, alpha=0.65)
     font = cv2.FONT_HERSHEY_DUPLEX
 
     prev_gray = None
@@ -261,40 +261,59 @@ def run_tracking_pipeline(
             verbose=0,
         )
 
-        # 2. Filter physical blossom size
-        raw_detections = []
+        # 2. Filter and decouple blossoms vs leaves
+        raw_blossoms = []
+        raw_leaves = []
         for pred in res.object_prediction_list:
-            x1, y1, x2, y2 = [int(v) for v in pred.bbox.to_xyxy()]
+            b = pred.bbox.to_xyxy()
+            x1, y1, x2, y2 = [int(v) for v in b]
             w, h = x2 - x1, y2 - y1
-            if 20 <= w <= 280 and 20 <= h <= 280:
-                raw_detections.append(([x1, y1, x2, y2], float(pred.score.value)))
+            if not (20 <= w <= 280 and 20 <= h <= 280):
+                continue
+            score = float(pred.score.value)
+            name = pred.category.name
+            if name in ["apple blossom", "white flower"] and score >= 0.12:
+                raw_blossoms.append(([x1, y1, x2, y2], score))
+            elif name in ["green leaf", "tree leaf"] and score >= 0.09:
+                raw_leaves.append(([x1, y1, x2, y2], score))
 
-        # 3. Update persistent tracker with GMC
-        active_tracks = tracker.update(raw_detections, dx=dx, dy=dy)
+        # 3. Update dual persistent trackers with GMC
+        active_blossoms = blossom_tracker.update(raw_blossoms, dx=dx, dy=dy)
+        active_leaves = leaf_tracker.update(raw_leaves, dx=dx, dy=dy)
 
-        # 4. Render persistent bounding boxes + pills
-        for tid, (x1, y1, x2, y2), score, age in active_tracks:
-            color = box_color if age == 0 else (0, 140, 200)
-            cv2.rectangle(frame, (int(x1), int(y1)), (int(x2), int(y2)), color, 3)
+        # 4. Render blossoms (Gold)
+        blossom_color = (0, 185, 255)
+        for tid, (x1, y1, x2, y2), score, age in active_blossoms:
+            col = blossom_color if age == 0 else (0, 140, 200)
+            cv2.rectangle(frame, (int(x1), int(y1)), (int(x2), int(y2)), col, 3)
+            label = f"B#{tid} {score:.2f}"
+            (tw, th), _ = cv2.getTextSize(label, font, 0.65, 1)
+            cv2.rectangle(frame, (int(x1) - 1, max(0, int(y1) - th - 8)), (int(x1) + tw + 6, int(y1)), col, -1)
+            cv2.putText(frame, label, (int(x1) + 2, max(th + 2, int(y1) - 4)), font, 0.65, (0, 0, 0), 1, cv2.LINE_AA)
 
-            label = f"#{tid} {score:.2f}"
-            (tw, th), _ = cv2.getTextSize(label, font, 0.75, 2)
-            cv2.rectangle(frame, (int(x1) - 2, max(0, int(y1) - th - 10)), (int(x1) + tw + 6, int(y1)), color, -1)
-            cv2.putText(frame, label, (int(x1) + 2, max(th + 2, int(y1) - 4)), font, 0.75, (0, 0, 0), 2, cv2.LINE_AA)
+        # Render leaves (Emerald Green)
+        leaf_color = (50, 205, 50)
+        for tid, (x1, y1, x2, y2), score, age in active_leaves:
+            col = leaf_color if age == 0 else (34, 139, 34)
+            cv2.rectangle(frame, (int(x1), int(y1)), (int(x2), int(y2)), col, 3)
+            label = f"L#{tid} {score:.2f}"
+            (tw, th), _ = cv2.getTextSize(label, font, 0.65, 1)
+            cv2.rectangle(frame, (int(x1) - 1, max(0, int(y1) - th - 8)), (int(x1) + tw + 6, int(y1)), col, -1)
+            cv2.putText(frame, label, (int(x1) + 2, max(th + 2, int(y1) - 4)), font, 0.65, (0, 0, 0), 1, cv2.LINE_AA)
 
-        # Draw HUD: Cumulative unique blossom counter on top left
-        hud_text = f"CUMULATIVE UNIQUE BLOSSOMS: {tracker.total_lifetime_tracks}  |  ACTIVE: {len(active_tracks)}"
-        (htw, hth), _ = cv2.getTextSize(hud_text, font, 1.0, 2)
-        cv2.rectangle(frame, (20, 20), (40 + htw, 40 + hth + 16), (20, 20, 20), -1)
-        cv2.rectangle(frame, (20, 20), (40 + htw, 40 + hth + 16), box_color, 2)
-        cv2.putText(frame, hud_text, (30, 30 + hth), font, 1.0, (255, 255, 255), 2, cv2.LINE_AA)
+        # Draw HUD: Cumulative counts + active counts
+        hud_text = f"CUMULATIVE: {blossom_tracker.total_lifetime_tracks} BLOSSOMS | {leaf_tracker.total_lifetime_tracks} LEAVES  ·  ACTIVE: {len(active_blossoms)+len(active_leaves)}"
+        (htw, hth), _ = cv2.getTextSize(hud_text, font, 0.95, 2)
+        cv2.rectangle(frame, (25, 25), (45 + htw, 45 + hth + 16), (20, 20, 20), -1)
+        cv2.rectangle(frame, (25, 25), (45 + htw, 45 + hth + 16), (255, 255, 255), 2)
+        cv2.putText(frame, hud_text, (35, 38 + hth), font, 0.95, (255, 255, 255), 2, cv2.LINE_AA)
 
         proc_4k.stdin.write(frame.tobytes())
 
         dt = time.time() - t_f
         elapsed = time.time() - t_start
         eta = (total_frames - (i + 1)) * (elapsed / (i + 1))
-        print(f"Frame {i+1:4d}/{total_frames} | {len(active_tracks):3d} active | Total Unique: {tracker.total_lifetime_tracks:4d} | cam dx={dx:+5.1f} dy={dy:+5.1f} | dt={dt:.2f}s | ETA={eta:.0f}s")
+        print(f"Frame {i+1:4d}/{total_frames} | Active: {len(active_blossoms):2d}B {len(active_leaves):2d}L | Total: {blossom_tracker.total_lifetime_tracks:3d}B {leaf_tracker.total_lifetime_tracks:3d}L | dx={dx:+4.1f} dy={dy:+4.1f} | dt={dt:.2f}s | ETA={eta:.0f}s")
 
     cap.release()
     proc_4k.stdin.close()
@@ -314,9 +333,18 @@ def run_tracking_pipeline(
             str(out_1080p),
         ], check=True)
 
+    # If 10s run, extract the 6s subclip automatically
+    if duration_sec and duration_sec >= 10.0 and out_4k.exists():
+        out_4k_6s = out_dir / f"{output_prefix}_6s_4k.mp4"
+        out_1080p_6s = out_dir / f"{output_prefix}_6s_1080p.mp4"
+        print(f"\nExtracting 6-second subclip from 4K output: {out_4k_6s}...")
+        subprocess.run(["ffmpeg", "-y", "-ss", "0", "-t", "6", "-i", str(out_4k), "-c", "copy", str(out_4k_6s)], check=True)
+        if out_1080p.exists():
+            subprocess.run(["ffmpeg", "-y", "-ss", "0", "-t", "6", "-i", str(out_1080p), "-c", "copy", str(out_1080p_6s)], check=True)
+
     sz_4k = out_4k.stat().st_size / (1024 * 1024) if out_4k.exists() else 0
     sz_1080 = out_1080p.stat().st_size / (1024 * 1024) if out_1080p.exists() else 0
-    print(f"\n[PIPELINE COMPLETE] Total Unique Blossoms: {tracker.total_lifetime_tracks}")
+    print(f"\n[PIPELINE COMPLETE] Total Unique Blossoms: {blossom_tracker.total_lifetime_tracks}, Leaves: {leaf_tracker.total_lifetime_tracks}")
     print(f"4K: {out_4k} ({sz_4k:.1f} MB) | 1080p: {out_1080p} ({sz_1080:.1f} MB)")
     return out_4k
 
