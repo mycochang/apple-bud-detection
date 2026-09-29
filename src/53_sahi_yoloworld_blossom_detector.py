@@ -29,9 +29,11 @@ from sahi.predict import get_sliced_prediction
 
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_MODEL = Path("/var/tmp/yolo-sandbox/blossom_leaf_model.pt")
+SCRATCH_DIR = Path("/mnt/data/scratch/apple-bud-detection") if Path("/mnt/data/scratch/apple-bud-detection").exists() else Path("/var/tmp/yolo-sandbox")
+DEFAULT_MODEL = SCRATCH_DIR / "blossom_leaf_model.pt" if (SCRATCH_DIR / "blossom_leaf_model.pt").exists() else Path("/var/tmp/yolo-sandbox/blossom_leaf_model.pt")
 DEFAULT_VIDEO = Path("/home/mchang/repos/hyperframes/assets/hero_footage/apfelbluten-row.mp4")
-DEFAULT_ANCHOR = Path("/var/tmp/yolo-out/anchor_35s_4k.png")
+DEFAULT_OUT_DIR = Path("/mnt/data/scratch/apple-bud-detection/yolo-out") if Path("/mnt/data/scratch/apple-bud-detection/yolo-out").exists() else Path("/var/tmp/yolo-out")
+DEFAULT_ANCHOR = DEFAULT_OUT_DIR / "anchor_35s_4k.png"
 
 
 def load_detector(
@@ -245,7 +247,7 @@ def main():
     if not args.image and not args.video:
         if DEFAULT_ANCHOR.exists():
             args.image = str(DEFAULT_ANCHOR)
-            args.output = "/var/tmp/yolo-out/blossom_detector_test.png"
+            args.output = str(DEFAULT_OUT_DIR / "blossom_detector_test.png")
             print(f"No input provided; defaulting to anchor image: {DEFAULT_ANCHOR}")
         else:
             parser.error("Please supply --image or --video")
@@ -253,7 +255,7 @@ def main():
     model = load_detector(args.model, conf=args.conf, device=args.device)
 
     if args.image:
-        out_path = Path(args.output or "/var/tmp/yolo-out/blossom_detected.png")
+        out_path = Path(args.output or (DEFAULT_OUT_DIR / "blossom_detected.png"))
         process_image(
             Path(args.image),
             out_path,
@@ -265,7 +267,7 @@ def main():
             max_size=args.max_size,
         )
     elif args.video:
-        out_path = Path(args.output or "/var/tmp/yolo-out/blossom_detected.mp4")
+        out_path = Path(args.output or (DEFAULT_OUT_DIR / "blossom_detected.mp4"))
         process_video(
             Path(args.video),
             out_path,

@@ -13,7 +13,8 @@ from src.adapters.ultralytics_adapter import UltralyticsDetectorAdapter
 
 
 FIXTURE_IMAGE = Path(__file__).resolve().parent.parent / "fixtures" / "fixture_frame.jpg"
-MODEL_PATH = Path("/var/tmp/yolo-sandbox/blossom_leaf_model.pt")
+SCRATCH_DIR = Path("/mnt/data/scratch/apple-bud-detection") if Path("/mnt/data/scratch/apple-bud-detection").exists() else Path("/var/tmp/yolo-sandbox")
+MODEL_PATH = SCRATCH_DIR / "blossom_leaf_model.pt" if (SCRATCH_DIR / "blossom_leaf_model.pt").exists() else Path("/var/tmp/yolo-sandbox/blossom_leaf_model.pt")
 
 
 def test_detection_value_object():

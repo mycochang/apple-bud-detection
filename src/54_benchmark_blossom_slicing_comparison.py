@@ -32,8 +32,9 @@ from ultralytics import YOLO
 
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_MODEL = Path("/var/tmp/yolo-sandbox/clean_blossom_model.pt")
-DEFAULT_ANCHOR = Path("/var/tmp/yolo-out/anchor_35s_4k.png")
+SCRATCH_DIR = Path("/mnt/data/scratch/apple-bud-detection") if Path("/mnt/data/scratch/apple-bud-detection").exists() else Path("/var/tmp/yolo-sandbox")
+DEFAULT_MODEL = SCRATCH_DIR / "clean_blossom_model.pt" if (SCRATCH_DIR / "clean_blossom_model.pt").exists() else Path("/var/tmp/yolo-sandbox/clean_blossom_model.pt")
+DEFAULT_ANCHOR = (SCRATCH_DIR / "yolo-out" / "anchor_35s_4k.png") if (SCRATCH_DIR / "yolo-out" / "anchor_35s_4k.png").exists() else Path("/var/tmp/yolo-out/anchor_35s_4k.png")
 OUT_DIR = ROOT / "results" / "experiments" / "slicing_benchmark"
 
 

@@ -28,9 +28,10 @@ from sahi.predict import get_sliced_prediction
 
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_MODEL = Path("/var/tmp/yolo-sandbox/blossom_leaf_model.pt")
+SCRATCH_DIR = Path("/mnt/data/scratch/apple-bud-detection") if Path("/mnt/data/scratch/apple-bud-detection").exists() else Path("/var/tmp/yolo-sandbox")
+DEFAULT_MODEL = SCRATCH_DIR / "blossom_leaf_model.pt" if (SCRATCH_DIR / "blossom_leaf_model.pt").exists() else Path("/var/tmp/yolo-sandbox/blossom_leaf_model.pt")
 DEFAULT_VIDEO = Path("/home/mchang/repos/hyperframes/assets/hero_footage/apfelbluten-row.mp4")
-DEFAULT_OUT_DIR = Path("/var/tmp/yolo-out")
+DEFAULT_OUT_DIR = Path("/mnt/data/scratch/apple-bud-detection/yolo-out") if Path("/mnt/data/scratch/apple-bud-detection/yolo-out").exists() else Path("/var/tmp/yolo-out")
 
 
 def compute_iou(boxA: List[float], boxB: List[float]) -> float:
