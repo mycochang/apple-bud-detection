@@ -7,6 +7,8 @@ from __future__ import annotations
 
 from typing import Dict, List, Sequence, Tuple, Union
 
+import numpy as np
+
 
 def compute_iou(boxA: Sequence[float], boxB: Sequence[float]) -> float:
     """Calculate Intersection-over-Union (IoU) between two [x1, y1, x2, y2] boxes."""
@@ -87,3 +89,44 @@ def filter_boxes_by_size(
         if bbox and is_valid_size(bbox, min_size=min_size, max_size=max_size):
             passed.append(d)
     return passed
+
+
+def iou_matrix(det_boxes: np.ndarray, trk_boxes: np.ndarray) -> np.ndarray:
+    """Return the N x M IoU matrix between two [x1, y1, x2, y2] box arrays."""
+    a = np.asarray(det_boxes, dtype=np.float32)
+    b = np.asarray(trk_boxes, dtype=np.float32)
+
+    x1 = np.maximum(a[:, None, 0], b[None, :, 0])
+    y1 = np.maximum(a[:, None, 1], b[None, :, 1])
+    x2 = np.minimum(a[:, None, 2], b[None, :, 2])
+    y2 = np.minimum(a[:, None, 3], b[None, :, 3])
+
+    inter = np.maximum(0.0, x2 - x1) * np.maximum(0.0, y2 - y1)
+    a_area = np.maximum(0.0, (a[:, 2] - a[:, 0]) * (a[:, 3] - a[:, 1]))
+    b_area = np.maximum(0.0, (b[:, 2] - b[:, 0]) * (b[:, 3] - b[:, 1]))
+
+    union = a_area[:, None] + b_area[None, :] - inter
+    return np.where(union > 0, inter / union, 0.0)
+
+
+def hungarian_match(cost_matrix: np.ndarray) -> list[tuple[int, int]]:
+    """Return optimal assignment pairs (i, j) using Hungarian algorithm.
+
+    :param cost_matrix: N x M matrix of costs (lower is better).
+    :return: List of (row, col) pairs for optimal 1:1 assignment.
+    """
+    try:
+        from scipy.optimize import linear_sum_assignment
+    except Exception as exc:
+        raise ImportError("scipy.optimize.linear_sum_assignment is required") from exc
+
+    if cost_matrix.size == 0:
+        return []
+    rows, cols = cost_matrix.shape
+    # Hungarian expects square matrix in some cases; linear_sum_assignment works on rectangular
+    row_ind, col_ind = linear_sum_assignment(cost_matrix)
+    pairs = []
+    for r, c in zip(row_ind, col_ind):
+        if r < rows and c < cols:
+            pairs.append((int(r), int(c)))
+    return pairs
