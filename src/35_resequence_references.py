@@ -9,8 +9,7 @@ appearance, then apply with placeholder pass to avoid collision.
 """
 import re
 from pathlib import Path
-
-THESIS = Path(r"C:\AppleBud_MasterThesis\thesis")
+THESIS = (Path(__file__).resolve().parent.parent / "docs" / "thesis") if (Path(__file__).resolve().parent.parent / "docs" / "thesis").exists() else (Path(__file__).resolve().parent.parent / "thesis")
 
 CHAPTERS = [
     "chapter1_introduction_kr.md",

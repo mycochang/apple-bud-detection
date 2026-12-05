@@ -17,8 +17,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 import numpy as np
-
-ROOT = Path(r"C:\AppleBud_MasterThesis")
+ROOT = Path(__file__).resolve().parent.parent
 FIG  = ROOT / "figures" / "chapter4"
 FIG.mkdir(parents=True, exist_ok=True)
 

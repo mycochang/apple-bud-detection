@@ -47,7 +47,7 @@ from ultralytics import YOLO
 # ------------------------------------------------------------------
 # Configuration
 # ------------------------------------------------------------------
-ROOT = Path(r"C:/AppleBud_MasterThesis")
+ROOT = Path(__file__).resolve().parent.parent
 RUN_NAME = "08_yolo11m_seed123"
 DATA_YAML = ROOT / "configs" / "data.yaml"
 

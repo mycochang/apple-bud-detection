@@ -44,7 +44,7 @@ from ultralytics import RTDETR
 # ------------------------------------------------------------------
 # Configuration
 # ------------------------------------------------------------------
-ROOT = Path(r"C:/AppleBud_MasterThesis")
+ROOT = Path(__file__).resolve().parent.parent
 RUN_NAME = "10_rtdetr_l"
 DATA_YAML = ROOT / "configs" / "data.yaml"
 

@@ -1,36 +1,46 @@
 # =========================
 # CORE DEEP LEARNING
 # =========================
-ultralytics==8.3.40
+ultralytics>=8.4.0
 
 # =========================
 # DATA / IMAGE PROCESSING
 # =========================
-opencv-python==4.10.0.84
+opencv-python>=4.10.0
 pillow==11.0.0
 imagehash==4.3.1
 
 # =========================
 # SCIENTIFIC COMPUTING
 # =========================
-numpy==1.26.4
+numpy>=1.26.4
 pandas==2.2.3
 matplotlib==3.9.2
 seaborn==0.13.2
 scikit-learn==1.5.2
+scipy>=1.11.0
 tqdm==4.66.6
 
 # =========================
-# SAHI / ENSEMBLE
+# SAHI / ENSEMBLE / YOLO-WORLD
 # =========================
-sahi==0.11.20
+sahi>=0.12.0
 ensemble-boxes==1.0.9
 pycocotools==2.0.8
+clip @ git+https://github.com/ultralytics/CLIP.git
+ftfy>=6.3.0
+regex>=2024.0.0
 
 # =========================
 # STREAMLIT DEMO
 # =========================
-streamlit==1.39.0
+streamlit>=1.40.0
+
+# =========================
+# THESIS DOCUMENT GENERATION
+# =========================
+python-docx>=1.1.0
+python-pptx>=1.0.0
 
 # =========================
 # NOTEBOOK

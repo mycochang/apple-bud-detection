@@ -43,8 +43,7 @@ try:
     from sahi.predict import get_sliced_prediction
 except ImportError:
     raise SystemExit("SAHI not installed. Run: pip install sahi==0.11.18")
-
-ROOT = Path(r"C:\AppleBud_MasterThesis")
+ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "dataset_split"
 RES  = ROOT / "tables"
 

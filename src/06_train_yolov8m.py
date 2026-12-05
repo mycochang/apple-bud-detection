@@ -76,7 +76,7 @@ from ultralytics import YOLO
 # ------------------------------------------------------------------
 # Configuration
 # ------------------------------------------------------------------
-ROOT = Path(r"C:/AppleBud_MasterThesis")
+ROOT = Path(__file__).resolve().parent.parent
 RUN_NAME = "06_yolov8m_baseline"
 DATA_YAML = ROOT / "configs" / "data.yaml"
 

@@ -45,8 +45,8 @@ from docx.shared import Mm, Inches, Pt, RGBColor
 # Paths & format constants
 # ==========================================================
 ROOT       = Path(__file__).resolve().parent.parent
-THESIS_DIR = ROOT / "thesis"
-FIG_DIR    = ROOT / "figures"
+THESIS_DIR = (ROOT / "docs" / "thesis") if (ROOT / "docs" / "thesis").exists() else (ROOT / "thesis")
+FIG_DIR = (ROOT / "results" / "figures") if (ROOT / "results" / "figures").exists() else (ROOT / "figures")
 ARCH_DIR   = FIG_DIR / "architecture"
 CH4_FIG    = FIG_DIR / "chapter4"
 OUT_EN     = THESIS_DIR / "thesis_FINAL_EN.docx"

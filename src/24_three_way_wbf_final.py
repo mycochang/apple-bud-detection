@@ -33,8 +33,7 @@ import torch
 import cv2
 from ultralytics import YOLO, RTDETR
 from ensemble_boxes import weighted_boxes_fusion
-
-ROOT = Path(r"C:\AppleBud_MasterThesis")
+ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "dataset_split"
 RES  = ROOT / "tables"
 RES.mkdir(parents=True, exist_ok=True)

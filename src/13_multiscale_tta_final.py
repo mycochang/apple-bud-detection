@@ -63,7 +63,7 @@ from ensemble_boxes import weighted_boxes_fusion
 # ------------------------------------------------------------------
 # Configuration
 # ------------------------------------------------------------------
-ROOT = Path(r"C:/AppleBud_MasterThesis")
+ROOT = Path(__file__).resolve().parent.parent
 
 MODELS = [
     {"name": "YOLO11m_s42",  "weights": ROOT / "runs/train/07_yolo11m_seed42/weights/best.pt", "loader": YOLO},

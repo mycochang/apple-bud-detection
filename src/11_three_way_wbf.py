@@ -54,7 +54,7 @@ from ensemble_boxes import weighted_boxes_fusion
 # ------------------------------------------------------------------
 # Configuration
 # ------------------------------------------------------------------
-ROOT = Path(r"C:/AppleBud_MasterThesis")
+ROOT = Path(__file__).resolve().parent.parent
 DATA_YAML = ROOT / "configs" / "data.yaml"
 
 MODELS = [

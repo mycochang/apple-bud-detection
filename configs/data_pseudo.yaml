@@ -1,5 +1,5 @@
 # Pseudo-labeled training data (val/test unchanged)
-path: C:/AppleBud_MasterThesis/dataset_split_pseudo
+path: data/split_pseudo
 train: images/train
 val: images/val
 test: images/test

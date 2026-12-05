@@ -20,7 +20,7 @@ from ultralytics import YOLO
 import os, glob, csv
 
 if __name__ == "__main__":
-    ROOT = r"C:\AppleBud_MasterThesis"
+    ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
     DATA = os.path.join(ROOT, "configs", "data.yaml")
     RUNS = os.path.join(ROOT, "runs", "train")
     RES  = os.path.join(ROOT, "tables")

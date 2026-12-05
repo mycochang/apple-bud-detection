@@ -54,7 +54,7 @@ from ultralytics.utils.metrics import ap_per_class, box_iou
 # ------------------------------------------------------------------
 # Configuration
 # ------------------------------------------------------------------
-ROOT = Path(r"C:/AppleBud_MasterThesis")
+ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "dataset_split"
 RUN_NAME = "09_ensemble_wbf_seed42_seed123"
 

@@ -7,8 +7,7 @@ Only renumber occurrences AFTER the new 4.5 section in the file.
 """
 import re
 from pathlib import Path
-
-PATH = Path(r"C:\AppleBud_MasterThesis\thesis\chapter4_experiments_kr.md")
+PATH = (Path(__file__).resolve().parent.parent / "docs" / "thesis" / "chapter4_experiments_kr.md") if (Path(__file__).resolve().parent.parent / "docs" / "thesis" / "chapter4_experiments_kr.md").exists() else (Path(__file__).resolve().parent.parent / "thesis" / "chapter4_experiments_kr.md")
 
 text = PATH.read_text(encoding="utf-8")
 

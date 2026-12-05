@@ -59,7 +59,7 @@ from ultralytics import YOLO
 # ------------------------------------------------------------------
 # Configuration
 # ------------------------------------------------------------------
-ROOT = Path(r"C:/AppleBud_MasterThesis")
+ROOT = Path(__file__).resolve().parent.parent
 RUN_NAME = "12_yolo11m_pseudo"
 
 TEACHER_WEIGHTS = ROOT / "runs/train/08_yolo11m_seed123/weights/best.pt"

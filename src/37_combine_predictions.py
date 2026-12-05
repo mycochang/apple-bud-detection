@@ -7,8 +7,7 @@ Output: figures/chapter4/F4-9_qualitative_comparison.png
 """
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
-
-ROOT = Path(r"C:\AppleBud_MasterThesis")
+ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "figures" / "chapter4"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 OUT_PATH = OUT_DIR / "F4-9_qualitative_comparison.png"
@@ -39,6 +38,7 @@ def load_font(size):
     candidates = [
         "C:/Windows/Fonts/malgun.ttf",       # 맑은 고딕 (Korean)
         "C:/Windows/Fonts/arial.ttf",
+        "/usr/share/fonts/TTF/DejaVuSans.ttf",
         "C:/Windows/Fonts/segoeui.ttf",
     ]
     for path in candidates:

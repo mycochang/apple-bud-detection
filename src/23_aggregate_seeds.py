@@ -11,8 +11,7 @@ OUTPUT
 """
 import csv, statistics
 from pathlib import Path
-
-ROOT = Path(r"C:\AppleBud_MasterThesis")
+ROOT = Path(__file__).resolve().parent.parent
 RES  = ROOT / "tables"
 
 SOURCES = [
